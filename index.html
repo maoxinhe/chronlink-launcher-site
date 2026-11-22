@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎋竹络｜ChronLink — 一个属于我们自己的 Minecraft 启动器</title>
+<meta name="description" content="竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器：多实例管理、模组与整合包一站式安装、账号与皮肤、完整中文界面、浅色默认主题。">
+<meta name="theme-color" content="#fff5f7">
+<meta property="og:title" content="🎋竹络｜ChronLink">
+<meta property="og:description" content="开源、免费、无广告的 Minecraft 启动器。Windows 10/11 · x64 与 ARM64。">
+<meta property="og:image" content="https://launcher.camzy.tech/shots/home.webp">
+<link rel="icon" href="shots/mark.webp">
+<style>
+:root{
+  --bg:#fff5f7; --card:#fff; --line:#eddde1; --ink:#3a2a32; --muted:#7e6c74;
+  --pink:#f2aac4; --pink-deep:#e79ab7; --accent:#4a2430; --bamboo:#3e7a46; --bamboo-lt:#63a96d;
+  --shadow:0 18px 48px -24px rgba(201,104,138,.42);
+  --pad:clamp(18px,4vw,24px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(255,245,247,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:58px}
+nav img{width:26px;height:26px;flex:none}
+nav b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .links{display:none;margin-left:auto;gap:22px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--ink)}
+nav .navdl{margin-left:auto;padding:8px 14px;border-radius:10px;background:var(--pink);color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14.5px;transition:.2s;min-height:46px}
+.btn.primary{background:var(--pink);color:var(--accent);box-shadow:0 10px 24px -12px rgba(231,154,183,.9)}
+.btn.primary:hover{background:var(--pink-deep)}
+.btn.ghost{border:1px solid var(--line);background:#fff}
+.btn.ghost:hover{border-color:var(--pink)}
+
+header.hero{padding:clamp(40px,9vw,86px) 0 clamp(30px,6vw,60px);text-align:center}
+header.hero .mark{width:clamp(72px,18vw,104px);height:auto;filter:drop-shadow(0 12px 26px rgba(231,154,183,.45))}
+header.hero h1{margin:18px 0 10px;font-size:clamp(25px,7vw,46px);line-height:1.28;letter-spacing:-.01em}
+header.hero p.sub{color:var(--muted);font-size:clamp(14px,3.6vw,17px);max-width:640px;margin:0 auto}
+header.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+header.hero .cta .btn{flex:1 1 200px;max-width:280px}
+header.hero small{display:block;margin-top:14px;color:var(--muted);font-size:12.5px}
+
+figure.shot{margin:30px auto 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);position:relative;cursor:zoom-in}
+figure.shot img{display:block;width:100%;height:auto}
+
+section{padding:clamp(44px,8vw,76px) 0}
+h2{font-size:clamp(20px,4.6vw,26px);margin-bottom:8px}
+.lede{color:var(--muted);margin-bottom:24px;max-width:720px;font-size:clamp(13.5px,3.2vw,15px)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px -26px rgba(201,104,138,.5)}
+.card h3{font-size:15.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3 i{width:7px;height:7px;border-radius:50%;background:var(--bamboo-lt);flex:none}
+.card p{color:var(--muted);font-size:13.5px}
+
+.gallery{display:grid;grid-template-columns:1fr;gap:16px}
+.gallery figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+.dl{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.dl a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;transition:.2s}
+.dl a:hover{border-color:var(--pink)}
+.dl strong{display:block;font-size:14.5px}
+.dl span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.note{margin-top:18px;font-size:12.5px;color:var(--muted);border-left:3px solid var(--pink);padding-left:12px}
+code{background:#fbeef1;border-radius:4px;padding:1px 5px;font-size:12.5px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 calc(38px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer .right{display:flex;gap:18px}
+
+/* tap-to-zoom overlay */
+#viewer{position:fixed;inset:0;z-index:60;background:rgba(58,42,50,.92);display:none;align-items:center;justify-content:center;padding:12px}
+#viewer.on{display:flex}
+#viewer img{max-width:100%;max-height:100%;border-radius:10px;touch-action:pinch-zoom}
+#viewer .hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fbeef1;font-size:12px;opacity:.8}
+#viewer button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1}
+
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .dl{grid-template-columns:repeat(2,1fr)}
+  footer .wrap{flex-direction:row;align-items:center}
+  footer .right{margin-left:auto}
+}
+@media (min-width:900px){
+  nav .links{display:flex}
+  nav .navdl{margin-left:0}
+  .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{padding:22px}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .dl{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <img src="shots/mark.webp" alt="竹络图标">
+  <b>🎋竹络｜ChronLink</b>
+  <div class="links">
+    <a href="#features">功能</a><a href="#gallery">界面</a><a href="#download">下载</a><a href="#about">关于</a>
+  </div>
+  <a class="navdl" href="#download">下载</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <img class="mark" src="shots/mark.webp" alt="竹络">
+  <h1>你的 Minecraft，<br>交给自己来管</h1>
+  <p class="sub">竹络是一个开源、免费、无广告的 Minecraft 启动器。多实例、模组与整合包一站式安装、账号与皮肤、完整中文界面——所有数据都在你自己机器上。</p>
+  <div class="cta">
+    <a class="btn primary" href="#download">下载 Windows 版</a>
+    <a class="btn ghost" href="https://github.com/maoxinhe/ChronLink">在 GitHub 看源码</a>
+  </div>
+  <small>Windows 10/11 · x64 与 ARM64 · 自动检测或下载 Java</small>
+  <figure class="shot zoomable"><img src="shots/home.webp" alt="竹络主页"></figure>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>该有的都有，不该有的都没有</h2>
+  <p class="lede">从上游继续做减法：没有捆绑、没有客户端内的推广位、没有藏在设置深处的遥测开关——默认不打扰你。</p>
+  <div class="grid">
+    <div class="card"><h3><i></i>多实例并存</h3><p>Forge、Fabric、NeoForge、Quilt、整合包各开一个实例，互不污染。版本、模组、存档都跟着实例走。</p></div>
+    <div class="card"><h3><i></i>模组与整合包一站式</h3><p>Modrinth 与 CurseForge 搜索、依赖解析、下载校验一次到位；CurseForge 走镜像免 Key，拿不到 Key 时自动降级。</p></div>
+    <div class="card"><h3><i></i>账号与皮肤</h3><p>微软账号登录、离线账号、多账号快速切换；皮肤可直接上传预览，不必去官网折腾。</p></div>
+    <div class="card"><h3><i></i>自动更新不打断游戏</h3><p>增量校验、断点续传、失败重试；安装包走独立下载域，不和你本地的世界文件抢 IO。</p></div>
+    <div class="card"><h3><i></i>浅色默认，粉色克制</h3><p>默认浅粉主题，深色一键切换；内置华为开源的鸿蒙黑体（HarmonyOS Sans SC），中文排版不挤字。</p></div>
+    <div class="card"><h3><i></i>纯本地数据</h3><p>实例、账号、设置全部存在本地 SQLite。遥测默认匿名、可关，安装号做 HMAC 后落盘，不关联你的账号。</p></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2>界面实拍</h2>
+  <p class="lede">当前版本的真实截图（1600×1000 窗口、默认浅色主题），不是效果图。手机上点一下可放大看细节。</p>
+  <div class="gallery">
+    <figure class="zoomable"><img src="shots/library.webp" alt="实例库" loading="lazy"><figcaption>实例库：一个实例一张卡，模组/整合包/服务器分开管</figcaption></figure>
+    <figure class="zoomable"><img src="shots/browse.webp" alt="发现内容" loading="lazy"><figcaption>发现内容：整合包详情、版本选择、一键安装</figcaption></figure>
+    <figure class="zoomable"><img src="shots/instance.webp" alt="实例详情" loading="lazy"><figcaption>实例详情：模组列表、启动参数、日志都在一页</figcaption></figure>
+    <figure class="zoomable"><img src="shots/skins.webp" alt="皮肤管理" loading="lazy"><figcaption>皮肤管理：本地上传、预览、换装</figcaption></figure>
+    <figure class="zoomable"><img src="shots/multiplayer.webp" alt="多人游戏" loading="lazy"><figcaption>多人游戏：服务器列表与在线人数</figcaption></figure>
+    <figure class="zoomable"><img src="shots/lab.webp" alt="实验室" loading="lazy"><figcaption>实验室：种子地图、指令生成这些小工具</figcaption></figure>
+    <figure class="zoomable"><img src="shots/settings.webp" alt="设置" loading="lazy"><figcaption>设置：内容与下载，源、并发、镜像一目了然</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2>下载</h2>
+  <p class="lede">只有一个来源：我们自己的下载域 <code>dl.camzy.tech</code>。没有第三方网盘，没有加速器。</p>
+  <div class="dl">
+    <a href="https://dl.camzy.tech/" id="dl-x64"><strong>Windows x64 安装包</strong><span>适用于绝大多数 Windows 10/11 电脑</span></a>
+    <a href="https://dl.camzy.tech/" id="dl-arm64"><strong>Windows ARM64 安装包</strong><span>骁龙 X 系列等 ARM 设备</span></a>
+    <a href="https://github.com/maoxinhe/ChronLink"><strong>源码 / 自行构建</strong><span>GPL-3.0，欢迎自己编一个</span></a>
+  </div>
+  <p class="note">macOS 版暂不提供；Linux 版只用于开发自测，不对外发。</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>关于</h2>
+  <p class="lede">竹络由 <b>猫星河</b> 一个人搭建并维护。它从 Axolotl Launcher 分叉而来，在 GPL-3.0 下继续开源——但品牌、界面、接口和整条打包链路都是我们自己的，不是继承来的。</p>
+  <div class="grid">
+    <div class="card"><h3><i></i>开源协议</h3><p>GPL-3.0。上游署名与许可证原文集中在仓库 <code>COPYING.md</code> 的 Upstream attribution 一节。</p></div>
+    <div class="card"><h3><i></i>不收集什么</h3><p>不做账号体系、不建用户数据库、不投任何推广位。遥测只到匿名安装号粒度，可随时关掉。</p></div>
+    <div class="card"><h3><i></i>出问题找谁</h3><p>GitHub Issues。一个人维护，回复可能慢，但都会看。</p></div>
+  </div>
+  <p class="lede" style="margin-top:26px;color:var(--pink-deep);font-size:12.5px">藏在角落的话：你开心，我就开心。</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 猫星河 (maoxinhe) — 竹络 ChronLink</span>
+  <span class="right"><a href="https://github.com/maoxinhe/ChronLink">GitHub</a><a href="#download">下载</a></span>
+</div></footer>
+
+<div id="viewer" role="dialog" aria-label="查看大图">
+  <button aria-label="关闭">×</button>
+  <img alt="">
+  <div class="hint">点任意处或按 Esc 关闭 · 双指可缩放</div>
+</div>
+<script>
+(function(){
+  var viewer=document.getElementById('viewer'), vimg=viewer.querySelector('img');
+  function open(src,alt){vimg.src=src;vimg.alt=alt||'';viewer.classList.add('on');document.body.style.overflow='hidden'}
+  function close(){viewer.classList.remove('on');document.body.style.overflow='';vimg.src=''}
+  document.querySelectorAll('.zoomable').forEach(function(f){
+    f.addEventListener('click',function(){
+      var img=f.querySelector('img'); if(img) open(img.currentSrc||img.src, img.alt);
+    });
+  });
+  viewer.addEventListener('click',function(e){ if(e.target===viewer||e.target.tagName==='BUTTON'||e.target.tagName==='IMG'&&e.detail>0) close() });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close() });
+})();
+</script>
+</body>
+</html>
