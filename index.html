@@ -1,179 +1,543 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🎋竹络｜ChronLink — 一个属于我们自己的 Minecraft 启动器</title>
-<meta name="description" content="竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器：多实例管理、模组与整合包一站式安装、账号与皮肤、完整中文界面、浅色默认主题。">
-<meta name="theme-color" content="#fff5f7">
-<meta property="og:title" content="🎋竹络｜ChronLink">
+<title>竹络 ChronLink — 一个属于我们自己的 Minecraft 启动器</title>
+<meta name="description" content="竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器：多实例管理、模组与整合包一站式安装、账号与皮肤、完整中文界面、浅色默认粉色主题。">
+<meta name="theme-color" content="#fff5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1418" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="竹络 ChronLink">
 <meta property="og:description" content="开源、免费、无广告的 Minecraft 启动器。Windows 10/11 · x64 与 ARM64。">
 <meta property="og:image" content="https://launcher.camzy.tech/shots/home.webp">
 <link rel="icon" href="shots/mark.webp">
 <style>
 :root{
-  --bg:#fff5f7; --card:#fff; --line:#eddde1; --ink:#3a2a32; --muted:#7e6c74;
-  --pink:#f2aac4; --pink-deep:#e79ab7; --accent:#4a2430; --bamboo:#3e7a46; --bamboo-lt:#63a96d;
-  --shadow:0 18px 48px -24px rgba(201,104,138,.42);
-  --pad:clamp(18px,4vw,24px);
+  --bg:#fff5f7;
+  --bg-soft:#fff0f4;
+  --card:#ffffff;
+  --card-2:#fffbfc;
+  --line:rgba(206,150,171,.32);
+  --line-soft:rgba(206,150,171,.18);
+  --ink:#3a2a32;
+  --ink-2:#5b4750;
+  --muted:#8c757e;
+  --brand:#e888ad;
+  --brand-deep:#d46f96;
+  --brand-soft:#f7d7e3;
+  --bamboo:#3e7a46;
+  --glow:rgba(232,136,173,.34);
+  --shadow:0 20px 50px -30px rgba(190,96,130,.55);
+  --shadow-sm:0 8px 24px -18px rgba(190,96,130,.6);
+  --pad:clamp(18px,4.4vw,26px);
+  --radius:16px;
+  --nav-bg:rgba(255,245,247,.82);
+}
+[data-theme="dark"]{
+  --bg:#1a1418;
+  --bg-soft:#221a1f;
+  --card:#241c21;
+  --card-2:#2a2127;
+  --line:rgba(255,255,255,.12);
+  --line-soft:rgba(255,255,255,.07);
+  --ink:#f4ebef;
+  --ink-2:#d9cbd2;
+  --muted:#a28e97;
+  --brand:#f2aac4;
+  --brand-deep:#e888ad;
+  --brand-soft:#3b2831;
+  --bamboo:#63a96d;
+  --glow:rgba(242,170,196,.22);
+  --shadow:0 20px 50px -30px rgba(0,0,0,.75);
+  --shadow-sm:0 8px 24px -18px rgba(0,0,0,.8);
+  --nav-bg:rgba(26,20,24,.82);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{
+  font-family:"HarmonyOS Sans SC","HarmonyOS Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.72;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;transition:background .3s,color .3s;
+}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 var(--pad)}
 
-nav{position:sticky;top:0;z-index:20;background:rgba(255,245,247,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:12px;height:58px}
-nav img{width:26px;height:26px;flex:none}
-nav b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav .links{display:none;margin-left:auto;gap:22px;font-size:14px;color:var(--muted)}
-nav .links a:hover{color:var(--ink)}
-nav .navdl{margin-left:auto;padding:8px 14px;border-radius:10px;background:var(--pink);color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap}
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:var(--nav-bg);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid var(--line-soft);
+}
+nav .wrap{display:flex;align-items:center;gap:10px;height:60px}
+nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.01em;flex:none}
+nav .brand img{width:27px;height:27px}
+nav .links{display:none;align-items:center;gap:2px;margin-left:18px}
+nav .links a{padding:7px 11px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:.18s}
+nav .links a:hover{color:var(--ink);background:var(--brand-soft)}
+nav .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.theme-btn{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.2s;
+}
+.theme-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.nav-cta{
+  padding:8px 15px;border-radius:10px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;
+  box-shadow:0 8px 20px -12px var(--glow);white-space:nowrap;transition:.2s;
+}
+.nav-cta:hover{background:var(--brand-deep)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14.5px;transition:.2s;min-height:46px}
-.btn.primary{background:var(--pink);color:var(--accent);box-shadow:0 10px 24px -12px rgba(231,154,183,.9)}
-.btn.primary:hover{background:var(--pink-deep)}
-.btn.ghost{border:1px solid var(--line);background:#fff}
-.btn.ghost:hover{border-color:var(--pink)}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(46px,9vw,92px) 0 clamp(34px,6vw,64px);text-align:center;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-140px;width:min(760px,150vw);aspect-ratio:1;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 66%);pointer-events:none;
+}
+.hero .mark{width:clamp(74px,17vw,104px);height:auto;position:relative;filter:drop-shadow(0 14px 30px var(--glow))}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:7px;margin:18px 0 0;padding:5px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:500;
+}
+.hero .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--bamboo);display:block}
+.hero h1{
+  margin:16px 0 12px;font-size:clamp(26px,7.4vw,50px);line-height:1.24;letter-spacing:-.015em;font-weight:800;
+  background:linear-gradient(118deg,var(--brand-deep) 0%,var(--brand) 46%,var(--bamboo) 108%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{
+  max-width:680px;margin:0 auto;color:var(--muted);font-size:clamp(14px,3.5vw,16.5px);
+}
+.hero .cta{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:26px}
+.hero .cta .btn{flex:1 1 190px;max-width:250px}
+.chips{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin:30px auto 0;max-width:900px;
+}
+.chips span{
+  padding:6px 13px;border-radius:999px;border:1px solid var(--line-soft);background:var(--card);
+  color:var(--ink-2);font-size:12.5px;box-shadow:var(--shadow-sm);
+}
+.hero figure.shot{margin:34px auto 0;max-width:1000px}
 
-header.hero{padding:clamp(40px,9vw,86px) 0 clamp(30px,6vw,60px);text-align:center}
-header.hero .mark{width:clamp(72px,18vw,104px);height:auto;filter:drop-shadow(0 12px 26px rgba(231,154,183,.45))}
-header.hero h1{margin:18px 0 10px;font-size:clamp(25px,7vw,46px);line-height:1.28;letter-spacing:-.01em}
-header.hero p.sub{color:var(--muted);font-size:clamp(14px,3.6vw,17px);max-width:640px;margin:0 auto}
-header.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
-header.hero .cta .btn{flex:1 1 200px;max-width:280px}
-header.hero small{display:block;margin-top:14px;color:var(--muted);font-size:12.5px}
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;transition:.2s;min-height:46px;
+}
+.btn.primary{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;box-shadow:0 14px 30px -16px var(--glow)}
+.btn.primary:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand-deep)}
 
-figure.shot{margin:30px auto 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);position:relative;cursor:zoom-in}
-figure.shot img{display:block;width:100%;height:auto}
+/* ---------- sections ---------- */
+section{padding:clamp(46px,8vw,82px) 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 30px}
+.sec-tag{
+  display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:12px;font-weight:600;letter-spacing:.04em;
+}
+h2{font-size:clamp(21px,4.8vw,28px);letter-spacing:-.01em;margin-bottom:8px}
+.sec-head p{color:var(--muted);font-size:clamp(13.5px,3.2vw,15px)}
 
-section{padding:clamp(44px,8vw,76px) 0}
-h2{font-size:clamp(20px,4.6vw,26px);margin-bottom:8px}
-.lede{color:var(--muted);margin-bottom:24px;max-width:720px;font-size:clamp(13.5px,3.2vw,15px)}
+.card{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow-sm);transition:.25s;
+}
+.card:hover{border-color:var(--line);box-shadow:var(--shadow);transform:translateY(-2px)}
+.card h3{font-size:15.5px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.card h3 i{width:7px;height:7px;border-radius:50%;background:var(--bamboo);flex:none}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.68}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;box-shadow:0 10px 30px -26px rgba(201,104,138,.5)}
-.card h3{font-size:15.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.card h3 i{width:7px;height:7px;border-radius:50%;background:var(--bamboo-lt);flex:none}
-.card p{color:var(--muted);font-size:13.5px}
+.grid-3{display:grid;grid-template-columns:1fr;gap:14px}
 
+/* ---------- team / about cards ---------- */
+.people{display:grid;grid-template-columns:1fr;gap:14px}
+.person{
+  display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);
+}
+.person .avatar{
+  width:56px;height:56px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand-soft),var(--card-2));border:1px solid var(--line-soft);overflow:hidden;
+}
+.person .avatar img{width:100%;height:100%;object-fit:cover}
+.person b{display:block;font-size:14.5px}
+.person small{display:block;color:var(--brand-deep);font-size:12px;margin-bottom:4px}
+.person p{color:var(--muted);font-size:13px;line-height:1.65}
+
+/* ---------- feature rows ---------- */
+.feature-row{
+  display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
+  padding:clamp(22px,4vw,34px) 0;border-top:1px solid var(--line-soft);
+}
+.feature-row:first-of-type{border-top:0;padding-top:0}
+.feature-row .txt h3{font-size:clamp(17px,4.2vw,21px);margin-bottom:6px}
+.feature-row .txt .kicker{color:var(--brand-deep);font-size:12.5px;font-weight:600;letter-spacing:.05em;display:block;margin-bottom:8px}
+.feature-row .txt p{color:var(--muted);font-size:clamp(13.5px,3.2vw,15px);margin-bottom:14px}
+.feature-row ul{list-style:none;display:grid;gap:9px}
+.feature-row li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-2);align-items:flex-start}
+.feature-row li span.tick{
+  flex:none;width:18px;height:18px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);
+  font-size:11px;display:grid;place-items:center;margin-top:3px;font-weight:700;
+}
+.feature-row figure.shot{margin:0}
+
+figure.shot{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft);
+  background:var(--card);box-shadow:var(--shadow);position:relative;cursor:zoom-in;
+}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{
+  padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line-soft);
+  background:var(--card-2);
+}
+
+/* ---------- gallery ---------- */
 .gallery{display:grid;grid-template-columns:1fr;gap:16px}
-.gallery figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
-.gallery img{display:block;width:100%;height:auto}
-.gallery figcaption{padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
 
-.dl{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
-.dl a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;transition:.2s}
-.dl a:hover{border-color:var(--pink)}
-.dl strong{display:block;font-size:14.5px}
-.dl span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
-.note{margin-top:18px;font-size:12.5px;color:var(--muted);border-left:3px solid var(--pink);padding-left:12px}
-code{background:#fbeef1;border-radius:4px;padding:1px 5px;font-size:12.5px}
+/* ---------- download ---------- */
+.dl{display:grid;grid-template-columns:1fr;gap:12px}
+.dl a{
+  display:block;border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;
+  background:var(--card);transition:.2s;box-shadow:var(--shadow-sm);
+}
+.dl a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.dl strong{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.dl strong em{
+  font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-deep);font-weight:600;
+}
+.dl span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.note{
+  margin-top:18px;font-size:12.5px;color:var(--muted);border-left:3px solid var(--brand);padding-left:12px;line-height:1.7;
+}
 
-footer{border-top:1px solid var(--line);padding:26px 0 calc(38px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px}
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{
+  border:1px solid var(--line-soft);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.faq details[open]{border-color:var(--line)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:16px 18px;font-size:14.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{
+  flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);
+  font-size:13px;display:grid;place-items:center;transition:transform .25s;font-weight:700;
+}
+.faq details[open] summary .plus{transform:rotate(45deg)}
+.faq .ans{padding:0 18px 18px;color:var(--muted);font-size:13.5px;line-height:1.75}
+.faq .ans a{color:var(--brand-deep);border-bottom:1px dashed var(--line)}
+
+/* ---------- community ---------- */
+.community{display:grid;grid-template-columns:1fr;gap:12px}
+.community a{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line-soft);
+  border-radius:14px;background:var(--card);box-shadow:var(--shadow-sm);transition:.2s;
+}
+.community a:hover{border-color:var(--brand);transform:translateY(-2px)}
+.community .ico{
+  width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:19px;
+}
+.community b{display:block;font-size:14px}
+.community span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.community .arrow{margin-left:auto;color:var(--muted);font-size:16px}
+
+/* ---------- star banner ---------- */
+.star{
+  margin-top:26px;border-radius:18px;padding:clamp(24px,5vw,38px);text-align:center;
+  border:1px solid var(--line);background:linear-gradient(150deg,var(--brand-soft),var(--card) 62%);
+  box-shadow:var(--shadow);
+}
+.star h3{font-size:clamp(16px,4vw,19px);margin-bottom:8px}
+.star p{color:var(--muted);font-size:13.5px;max-width:640px;margin:0 auto 18px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-soft);padding:26px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
-footer .right{display:flex;gap:18px}
+footer .right{display:flex;flex-wrap:wrap;gap:16px}
+footer .right a:hover{color:var(--brand-deep)}
+footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
 
-/* tap-to-zoom overlay */
-#viewer{position:fixed;inset:0;z-index:60;background:rgba(58,42,50,.92);display:none;align-items:center;justify-content:center;padding:12px}
+/* ---------- viewer ---------- */
+#viewer{position:fixed;inset:0;z-index:80;background:rgba(30,20,25,.94);display:none;align-items:center;justify-content:center;padding:12px}
 #viewer.on{display:flex}
 #viewer img{max-width:100%;max-height:100%;border-radius:10px;touch-action:pinch-zoom}
-#viewer .hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fbeef1;font-size:12px;opacity:.8}
-#viewer button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1}
+#viewer .hint{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#f7d7e3;font-size:12px;opacity:.8}
+#viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 @media (min-width:640px){
-  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid,.grid-3{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:repeat(2,1fr)}
-  .dl{grid-template-columns:repeat(2,1fr)}
+  .dl,.community{grid-template-columns:repeat(2,1fr)}
+  .people{grid-template-columns:repeat(3,1fr)}
+  .feature-row{grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,40px)}
+  .feature-row.flip .txt{order:2}
   footer .wrap{flex-direction:row;align-items:center}
   footer .right{margin-left:auto}
 }
 @media (min-width:900px){
   nav .links{display:flex}
-  nav .navdl{margin-left:0}
-  .grid{grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{padding:22px}
-  .gallery{grid-template-columns:repeat(3,1fr)}
-  .dl{grid-template-columns:repeat(3,1fr)}
+  nav .tools{margin-left:14px}
+  .grid,.grid-3,.gallery,.dl{grid-template-columns:repeat(3,1fr);gap:18px}
+  .hero .cta .btn{flex:none}
 }
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <img src="shots/mark.webp" alt="竹络图标">
-  <b>🎋竹络｜ChronLink</b>
+  <a class="brand" href="#top"><img src="shots/mark.webp" alt="竹络图标"><span>竹络｜ChronLink</span></a>
   <div class="links">
-    <a href="#features">功能</a><a href="#gallery">界面</a><a href="#download">下载</a><a href="#about">关于</a>
+    <a href="#features">功能</a>
+    <a href="#shots">界面</a>
+    <a href="#download">下载</a>
+    <a href="#faq">常见问题</a>
+    <a href="#about">关于</a>
   </div>
-  <a class="navdl" href="#download">下载</a>
+  <div class="tools">
+    <button class="theme-btn" id="themeBtn" aria-label="切换外观" title="切换浅色 / 深色">◐</button>
+    <a class="nav-cta" href="#download">下载</a>
+  </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-  <img class="mark" src="shots/mark.webp" alt="竹络">
+<header class="hero" id="top"><div class="wrap">
+  <img class="mark" src="shots/mark.webp" alt="竹络 ChronLink">
+  <div class="eyebrow"><i></i>Beta · 1.11.2-beta.4 · Windows x64 / ARM64</div>
   <h1>你的 Minecraft，<br>交给自己来管</h1>
-  <p class="sub">竹络是一个开源、免费、无广告的 Minecraft 启动器。多实例、模组与整合包一站式安装、账号与皮肤、完整中文界面——所有数据都在你自己机器上。</p>
+  <p class="sub">竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器。多实例、模组与整合包一站式安装、账号与皮肤、完整中文界面——所有数据都在你自己机器上。</p>
   <div class="cta">
     <a class="btn primary" href="#download">下载 Windows 版</a>
-    <a class="btn ghost" href="https://github.com/maoxinhe/ChronLink">在 GitHub 看源码</a>
+    <a class="btn ghost" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">在 GitHub 看源码</a>
   </div>
-  <small>Windows 10/11 · x64 与 ARM64 · 自动检测或下载 Java</small>
-  <figure class="shot zoomable"><img src="shots/home.webp" alt="竹络主页"></figure>
+  <div class="chips">
+    <span>多实例并存</span><span>模组与整合包</span><span>账号与皮肤</span><span>自动更新</span>
+    <span>纯本地数据</span><span>100% 开源</span><span>完整中文界面</span><span>浅粉主题</span>
+    <span>x64 · ARM64</span><span>Java 自动下载</span><span>无广告无捆绑</span><span>GPL-3.0</span>
+  </div>
+  <figure class="shot zoomable"><img src="shots/home.webp" alt="竹络主页"><figcaption>主页：继续游玩、游玩日历、固定实例与服务器，一屏看全</figcaption></figure>
 </div></header>
 
 <section id="features"><div class="wrap">
-  <h2>该有的都有，不该有的都没有</h2>
-  <p class="lede">从上游继续做减法：没有捆绑、没有客户端内的推广位、没有藏在设置深处的遥测开关——默认不打扰你。</p>
-  <div class="grid">
-    <div class="card"><h3><i></i>多实例并存</h3><p>Forge、Fabric、NeoForge、Quilt、整合包各开一个实例，互不污染。版本、模组、存档都跟着实例走。</p></div>
-    <div class="card"><h3><i></i>模组与整合包一站式</h3><p>Modrinth 与 CurseForge 搜索、依赖解析、下载校验一次到位；CurseForge 走镜像免 Key，拿不到 Key 时自动降级。</p></div>
-    <div class="card"><h3><i></i>账号与皮肤</h3><p>微软账号登录、离线账号、多账号快速切换；皮肤可直接上传预览，不必去官网折腾。</p></div>
-    <div class="card"><h3><i></i>自动更新不打断游戏</h3><p>增量校验、断点续传、失败重试；安装包走独立下载域，不和你本地的世界文件抢 IO。</p></div>
-    <div class="card"><h3><i></i>浅色默认，粉色克制</h3><p>默认浅粉主题，深色一键切换；内置华为开源的鸿蒙黑体（HarmonyOS Sans SC），中文排版不挤字。</p></div>
-    <div class="card"><h3><i></i>纯本地数据</h3><p>实例、账号、设置全部存在本地 SQLite。遥测默认匿名、可关，安装号做 HMAC 后落盘，不关联你的账号。</p></div>
+  <div class="sec-head reveal">
+    <span class="sec-tag">FEATURES</span>
+    <h2>该有的都有，不该有的都没有</h2>
+    <p>从上游继续做减法：没有捆绑、没有客户端内的推广位、没有藏在设置深处的遥测开关——默认不打扰你。</p>
+  </div>
+  <div class="grid-3">
+    <div class="card reveal"><h3><i></i>多实例并存</h3><p>Forge、Fabric、NeoForge、Quilt、整合包各开一个实例，互不污染。版本、模组、存档都跟着实例走。</p></div>
+    <div class="card reveal"><h3><i></i>模组与整合包一站式</h3><p>Modrinth 与 CurseForge 搜索、依赖解析、下载校验一次到位；CurseForge 走镜像免 Key，拿不到 Key 时自动降级。</p></div>
+    <div class="card reveal"><h3><i></i>账号与皮肤</h3><p>微软账号登录、离线账号、多账号快速切换；皮肤可直接上传预览，不必去官网折腾。</p></div>
+    <div class="card reveal"><h3><i></i>自动更新不打断游戏</h3><p>增量校验、断点续传、失败重试；安装包走独立下载域，不和你本地的世界文件抢 IO。</p></div>
+    <div class="card reveal"><h3><i></i>浅色默认，粉色克制</h3><p>默认浅粉主题，深色一键切换；内置华为开源的鸿蒙黑体（HarmonyOS Sans SC），中文排版不挤字。</p></div>
+    <div class="card reveal"><h3><i></i>纯本地数据</h3><p>实例、账号、设置全部存在本地 SQLite。遥测默认匿名、可关，安装号做 HMAC 后落盘，不关联你的账号。</p></div>
   </div>
 </div></section>
 
-<section id="gallery"><div class="wrap">
-  <h2>界面实拍</h2>
-  <p class="lede">当前版本的真实截图（1600×1000 窗口、默认浅色主题），不是效果图。手机上点一下可放大看细节。</p>
+<section id="deepdive" style="padding-top:0"><div class="wrap">
+  <div class="feature-row">
+    <div class="txt reveal">
+      <span class="kicker">实例管理</span>
+      <h3>一个实例一个环境，互不打架</h3>
+      <p>版本、加载器、模组、存档、配置全部收在各自的实例目录里。切实例不用重装，删实例不会带走别的世界。</p>
+      <ul>
+        <li><span class="tick">✓</span><span>整合包、模组、资源包、光影、投影、地图分开归类管理</span></li>
+        <li><span class="tick">✓</span><span>分组与自定义排序，实例多了也找得到</span></li>
+        <li><span class="tick">✓</span><span>一键复制实例，做实验不怕把主档玩坏</span></li>
+      </ul>
+    </div>
+    <figure class="shot zoomable reveal"><img src="shots/library.webp" alt="实例库" loading="lazy"><figcaption>实例库：一个实例一张卡，模组 / 整合包 / 服务器分开管</figcaption></figure>
+  </div>
+
+  <div class="feature-row flip">
+    <div class="txt reveal">
+      <span class="kicker">内容获取</span>
+      <h3>搜索、解析依赖、校验，一条链路走完</h3>
+      <p>Modrinth 与 CurseForge 都在里面。搜到什么装什么，依赖自动补齐，下载完做校验，坏包不会进你的实例。</p>
+      <ul>
+        <li><span class="tick">✓</span><span>整合包详情页：版本、加载器、下载量一目了然</span></li>
+        <li><span class="tick">✓</span><span>CurseForge 走镜像免 API Key，拿不到 Key 时自动降级</span></li>
+        <li><span class="tick">✓</span><span>资源包 / 光影 / 投影 / 地图都能一并装上</span></li>
+      </ul>
+    </div>
+    <figure class="shot zoomable reveal"><img src="shots/browse.webp" alt="发现内容" loading="lazy"><figcaption>发现内容：整合包详情、版本选择、一键安装</figcaption></figure>
+  </div>
+
+  <div class="feature-row">
+    <div class="txt reveal">
+      <span class="kicker">数据与更新</span>
+      <h3>数据留在本地，更新自己走自己的域</h3>
+      <p>实例、账号、设置全部存本地 SQLite；更新检查与安装包分发走我们自己的节点，不经过第三方。</p>
+      <ul>
+        <li><span class="tick">✓</span><span>更新签名校验，包不对就不装</span></li>
+        <li><span class="tick">✓</span><span>增量校验、断点续传、失败重试</span></li>
+        <li><span class="tick">✓</span><span>遥测默认匿名、可随时关闭，不关联账号</span></li>
+      </ul>
+    </div>
+    <figure class="shot zoomable reveal"><img src="shots/instance.webp" alt="实例详情" loading="lazy"><figcaption>实例详情：模组列表、启动参数、日志都在一页</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="shots"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="sec-tag">SCREENSHOTS</span>
+    <h2>界面实拍</h2>
+    <p>当前版本的真实截图（1600×1000 窗口、默认浅色主题），不是效果图。手机上点一下可放大看细节。</p>
+  </div>
   <div class="gallery">
-    <figure class="zoomable"><img src="shots/library.webp" alt="实例库" loading="lazy"><figcaption>实例库：一个实例一张卡，模组/整合包/服务器分开管</figcaption></figure>
-    <figure class="zoomable"><img src="shots/browse.webp" alt="发现内容" loading="lazy"><figcaption>发现内容：整合包详情、版本选择、一键安装</figcaption></figure>
-    <figure class="zoomable"><img src="shots/instance.webp" alt="实例详情" loading="lazy"><figcaption>实例详情：模组列表、启动参数、日志都在一页</figcaption></figure>
-    <figure class="zoomable"><img src="shots/skins.webp" alt="皮肤管理" loading="lazy"><figcaption>皮肤管理：本地上传、预览、换装</figcaption></figure>
-    <figure class="zoomable"><img src="shots/multiplayer.webp" alt="多人游戏" loading="lazy"><figcaption>多人游戏：服务器列表与在线人数</figcaption></figure>
-    <figure class="zoomable"><img src="shots/lab.webp" alt="实验室" loading="lazy"><figcaption>实验室：种子地图、指令生成这些小工具</figcaption></figure>
-    <figure class="zoomable"><img src="shots/settings.webp" alt="设置" loading="lazy"><figcaption>设置：内容与下载，源、并发、镜像一目了然</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/library.webp" alt="实例库" loading="lazy"><figcaption>实例库：一个实例一张卡，模组 / 整合包 / 服务器分开管</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/browse.webp" alt="发现内容" loading="lazy"><figcaption>发现内容：整合包详情、版本选择、一键安装</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/instance.webp" alt="实例详情" loading="lazy"><figcaption>实例详情：模组列表、启动参数、日志都在一页</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/skins.webp" alt="皮肤管理" loading="lazy"><figcaption>皮肤管理：本地上传、预览、换装</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/multiplayer.webp" alt="多人游戏" loading="lazy"><figcaption>多人游戏：服务器列表与在线人数</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/lab.webp" alt="实验室" loading="lazy"><figcaption>实验室：种子地图、指令生成这些小工具</figcaption></figure>
+    <figure class="zoomable reveal"><img src="shots/settings.webp" alt="设置" loading="lazy"><figcaption>设置：内容与下载，源、并发、镜像一目了然</figcaption></figure>
   </div>
 </div></section>
 
 <section id="download"><div class="wrap">
-  <h2>下载</h2>
-  <p class="lede">只有一个来源：我们自己的下载域 <code>dl.camzy.tech</code>。没有第三方网盘，没有加速器。</p>
-  <div class="dl">
-    <a href="https://dl.camzy.tech/" id="dl-x64"><strong>Windows x64 安装包</strong><span>适用于绝大多数 Windows 10/11 电脑</span></a>
-    <a href="https://dl.camzy.tech/" id="dl-arm64"><strong>Windows ARM64 安装包</strong><span>骁龙 X 系列等 ARM 设备</span></a>
-    <a href="https://github.com/maoxinhe/ChronLink"><strong>源码 / 自行构建</strong><span>GPL-3.0，欢迎自己编一个</span></a>
+  <div class="sec-head reveal">
+    <span class="sec-tag">DOWNLOAD</span>
+    <h2>下载</h2>
+    <p>当前公开版本 <b>1.11.2-beta.4</b>。安装包与校验签名一起发布，下载后可在 GitHub Releases 对照 SHA-256。</p>
   </div>
-  <p class="note">macOS 版暂不提供；Linux 版只用于开发自测，不对外发。</p>
+  <div class="dl">
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_x64_modern-setup.exe">
+      <strong>Windows x64 安装包 <em>推荐</em></strong>
+      <span>适用于绝大多数 Windows 10 / 11 电脑 · 约 75 MB</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_arm64_modern-setup.exe">
+      <strong>Windows ARM64 安装包</strong>
+      <span>骁龙 X 系列等 ARM 设备 · 约 70 MB</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_x64_portable.zip">
+      <strong>Windows x64 便携版 <em>免安装</em></strong>
+      <span>解压即用，不写注册表 · 约 95 MB</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_arm64_portable.zip">
+      <strong>Windows ARM64 便携版</strong>
+      <span>解压即用，不写注册表 · 约 91 MB</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases">
+      <strong>全部版本与校验文件</strong>
+      <span>历史版本、<code>.sig</code> 签名与更新清单</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink">
+      <strong>源码 / 自行构建</strong>
+      <span>GPL-3.0，欢迎自己编一个</span>
+    </a>
+  </div>
+  <p class="note">安装包未做代码签名，首次运行 Windows SmartScreen 可能提示「未知发布者」，属正常现象。<br>macOS 版暂不提供；Linux 版只用于开发自测，不对外发布。</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="sec-tag">FAQ</span>
+    <h2>解答您的顾虑</h2>
+    <p>关于竹络，最常被问到的几件事。</p>
+  </div>
+  <div class="faq">
+    <details class="reveal"><summary>竹络是免费的吗？会不会有广告？<span class="plus">+</span></summary>
+      <div class="ans">完全免费，无广告、无捆绑、无客户端内推广位。项目在 GPL-3.0 下开源，源码全在 GitHub 上。</div>
+    </details>
+    <details class="reveal"><summary>支持哪些系统？<span class="plus">+</span></summary>
+      <div class="ans">目前公开发布 Windows 10 / 11 的 x64 与 ARM64 两个架构，安装包和便携版都有。macOS 版本暂不提供，Linux 版本只用于开发自测。</div>
+    </details>
+    <details class="reveal"><summary>需要自己装 Java 吗？<span class="plus">+</span></summary>
+      <div class="ans">不用。启动器会自动检测本机 Java，缺哪个版本就按对应游戏版本需要下载，不需要手动配 <code>JAVA_HOME</code>。</div>
+    </details>
+    <details class="reveal"><summary>我的账号和存档安全吗？数据存在哪？<span class="plus">+</span></summary>
+      <div class="ans">实例、账号、设置全部存在本地 SQLite，不上传服务器。项目没有账号体系，也没有用户数据库；遥测只到匿名安装号粒度，可随时在设置里关掉。</div>
+    </details>
+    <details class="reveal"><summary>怎么更新到新版本？<span class="plus">+</span></summary>
+      <div class="ans">启动器启动时会向自有更新节点查询版本，有新版会在界面提示；你也可以在设置里手动检查，或直接从 GitHub Releases 下最新安装包覆盖安装。</div>
+    </details>
+    <details class="reveal"><summary>遇到问题去哪里反馈？<span class="plus">+</span></summary>
+      <div class="ans">GitHub Issues。一个人维护，回复可能慢一点，但都会看。提交前建议先搜一下有没有同类问题。</div>
+    </details>
+  </div>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <h2>关于</h2>
-  <p class="lede">竹络由 <b>猫星河</b> 一个人搭建并维护。它从 Axolotl Launcher 分叉而来，在 GPL-3.0 下继续开源——但品牌、界面、接口和整条打包链路都是我们自己的，不是继承来的。</p>
-  <div class="grid">
-    <div class="card"><h3><i></i>开源协议</h3><p>GPL-3.0。上游署名与许可证原文集中在仓库 <code>COPYING.md</code> 的 Upstream attribution 一节。</p></div>
-    <div class="card"><h3><i></i>不收集什么</h3><p>不做账号体系、不建用户数据库、不投任何推广位。遥测只到匿名安装号粒度，可随时关掉。</p></div>
-    <div class="card"><h3><i></i>出问题找谁</h3><p>GitHub Issues。一个人维护，回复可能慢，但都会看。</p></div>
+  <div class="sec-head reveal">
+    <span class="sec-tag">ABOUT</span>
+    <h2>项目与致谢</h2>
+    <p>竹络由一个人搭建并维护，从开源上游分叉而来——但品牌、界面、接口和整条打包链路都是我们自己的。</p>
   </div>
-  <p class="lede" style="margin-top:26px;color:var(--pink-deep);font-size:12.5px">藏在角落的话：你开心，我就开心。</p>
+  <div class="people">
+    <div class="person reveal">
+      <div class="avatar"><img src="shots/mark.webp" alt="猫星河"></div>
+      <div>
+        <small>维护者 / 全栈</small>
+        <b>猫星河</b>
+        <p>从界面、后端到打包与分发链路一手搭建。项目节奏偏慢，但每个功能都会真正接到界面上。</p>
+      </div>
+    </div>
+    <div class="person reveal">
+      <div class="avatar" style="font-size:20px">🎋</div>
+      <div>
+        <small>上游项目</small>
+        <b>Axolotl Launcher</b>
+        <p>竹络从它分叉而来，继承 GPL-3.0 授权。上游署名与许可证原文集中在仓库 <code>COPYING.md</code> 的 Upstream attribution 一节。</p>
+      </div>
+    </div>
+    <div class="person reveal">
+      <div class="avatar" style="font-size:18px">⚖️</div>
+      <div>
+        <small>开源协议</small>
+        <b>GPL-3.0</b>
+        <p>代码全量开源。你可以自行构建、修改、再分发，条件是按同一协议开放衍生作品并保留署名。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="community" style="margin-top:24px">
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">
+      <span class="ico">⌥</span>
+      <span><b>GitHub 仓库</b><span>源码、提交记录与构建配置</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/issues" target="_blank" rel="noopener">
+      <span class="ico">✎</span>
+      <span><b>问题反馈</b><span>Bug、建议与功能请求都走这里</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases" target="_blank" rel="noopener">
+      <span class="ico">↓</span>
+      <span><b>版本发布</b><span>安装包、签名文件与更新说明</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="reveal" href="https://chronlink-update.camzy.uno/health" target="_blank" rel="noopener">
+      <span class="ico">◎</span>
+      <span><b>更新节点状态</b><span>启动器自更新服务的实时健康检查</span></span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="star reveal">
+    <h3>支持竹络开源项目</h3>
+    <p>开发不易，用爱发电。如果竹络对你的游戏体验有所帮助，请在 GitHub 上点亮一颗星——这是最实在的鼓励。</p>
+    <a class="btn primary" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">★ Star on GitHub</a>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
   <span>© 2026 猫星河 (maoxinhe) — 竹络 ChronLink</span>
-  <span class="right"><a href="https://github.com/maoxinhe/ChronLink">GitHub</a><a href="#download">下载</a></span>
+  <span class="right">
+    <a href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">GitHub</a>
+    <a href="#download">下载</a>
+    <a href="#faq">常见问题</a>
+    <a href="#top">回到顶部</a>
+  </span>
+  <div class="fine">GPL-3.0 · 从 Axolotl Launcher 分叉 · 上游署名见仓库 COPYING.md</div>
 </div></footer>
 
 <div id="viewer" role="dialog" aria-label="查看大图">
@@ -181,8 +545,23 @@ footer .right{display:flex;gap:18px}
   <img alt="">
   <div class="hint">点任意处或按 Esc 关闭 · 双指可缩放</div>
 </div>
+
 <script>
 (function(){
+  /* appearance */
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var saved=localStorage.getItem('chronlink-theme');
+  if(saved){root.dataset.theme=saved}
+  else if(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches){root.dataset.theme='dark'}
+  function paint(){btn.textContent = root.dataset.theme==='dark' ? '☀' : '◐'}
+  paint();
+  btn.addEventListener('click',function(){
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+    localStorage.setItem('chronlink-theme',root.dataset.theme);
+    paint();
+  });
+
+  /* image viewer */
   var viewer=document.getElementById('viewer'), vimg=viewer.querySelector('img');
   function open(src,alt){vimg.src=src;vimg.alt=alt||'';viewer.classList.add('on');document.body.style.overflow='hidden'}
   function close(){viewer.classList.remove('on');document.body.style.overflow='';vimg.src=''}
@@ -191,8 +570,23 @@ footer .right{display:flex;gap:18px}
       var img=f.querySelector('img'); if(img) open(img.currentSrc||img.src, img.alt);
     });
   });
-  viewer.addEventListener('click',function(e){ if(e.target===viewer||e.target.tagName==='BUTTON'||e.target.tagName==='IMG'&&e.detail>0) close() });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close() });
+  viewer.addEventListener('click',function(e){
+    if(e.target===viewer||e.target.tagName==='BUTTON'||(e.target.tagName==='IMG'&&e.detail>0)) close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+
+  /* reveal */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el,i){
+      el.style.transitionDelay=(Math.min(i,6)*40)+'ms';
+      io.observe(el);
+    });
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  }
 })();
 </script>
 </body>
