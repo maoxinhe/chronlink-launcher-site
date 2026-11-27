@@ -88,7 +88,7 @@ nav .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
 .nav-cta:hover{background:var(--brand-deep)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding:clamp(46px,9vw,92px) 0 clamp(34px,6vw,64px);text-align:center;overflow:hidden}
+.hero{position:relative;padding:clamp(46px,9vw,92px) 0 clamp(18px,3vw,34px);text-align:center;overflow:hidden}
 .hero::before{
   content:"";position:absolute;left:50%;top:-140px;width:min(760px,150vw);aspect-ratio:1;
   transform:translateX(-50%);border-radius:50%;
@@ -287,7 +287,8 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
 @media (min-width:900px){
   nav .links{display:flex}
   nav .tools{margin-left:14px}
-  .grid,.grid-3,.gallery,.dl{grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid,.grid-3,.dl{grid-template-columns:repeat(3,1fr);gap:18px}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:18px}
   .hero .cta .btn{flex:none}
 }
 </style>
