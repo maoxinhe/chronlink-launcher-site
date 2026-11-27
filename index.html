@@ -43,24 +43,26 @@ nav{
   border-bottom:1px solid var(--line-soft);
 }
 nav .wrap{display:flex;align-items:center;gap:10px;height:62px}
-nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.01em;flex:none}
+nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.01em;flex:0 1 auto;min-width:0}
+nav .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav .brand img{width:28px;height:28px;border-radius:8px}
 nav .links{display:none;align-items:center;gap:2px;margin-left:16px}
 nav .links a{padding:7px 11px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:.18s}
 nav .links a:hover{color:var(--ink);background:var(--brand-soft)}
 nav .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
 .theme-btn{
-  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);
   color:var(--ink-2);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.2s;
 }
 .theme-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
 .pill-btn{
   padding:8px 14px;border-radius:11px;font-size:13px;font-weight:600;white-space:nowrap;
   border:1px solid var(--line);background:var(--card);color:var(--ink-2);transition:.2s;
+  flex:0 0 auto;
 }
 .pill-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
 .nav-cta{padding:8px 15px;border-radius:11px;background:var(--brand);color:#fff;font-weight:600;
-  box-shadow:0 10px 24px -16px var(--glow);transition:.2s}
+  white-space:nowrap;flex:0 0 auto;box-shadow:0 10px 24px -16px var(--glow);transition:.2s}
 .nav-cta:hover{background:var(--brand-deep)}
 
 .hero{
@@ -212,6 +214,14 @@ footer .right a:hover{color:var(--brand-deep)}
   .gallery{grid-template-columns:repeat(2,1fr)}
   footer .wrap{flex-direction:row;align-items:center}
   footer .right{margin-left:auto}
+}
+@media (max-width:560px){
+  nav .wrap{height:56px;gap:6px}
+  nav .brand{font-size:14px;gap:7px}
+  nav .brand img{width:24px;height:24px}
+  .theme-btn{width:32px;height:32px;font-size:14px}
+  .pill-btn{padding:7px 11px;font-size:12.5px}
+  .nav-cta{padding:7px 13px;font-size:12.5px}
 }
 @media (max-width:1023px){
   .hero{min-height:auto;padding:8px 0 0}
