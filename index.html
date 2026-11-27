@@ -86,6 +86,11 @@ nav .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
   box-shadow:0 8px 20px -12px var(--glow);white-space:nowrap;transition:.2s;
 }
 .nav-cta:hover{background:var(--brand-deep)}
+.nav-doc{
+  padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);font-size:13px;font-weight:600;white-space:nowrap;transition:.2s;
+}
+.nav-doc:hover{border-color:var(--brand);color:var(--brand-deep)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:clamp(46px,9vw,92px) 0 clamp(18px,3vw,34px);text-align:center;overflow:hidden}
@@ -302,10 +307,12 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     <a href="#shots">界面</a>
     <a href="#download">下载</a>
     <a href="#faq">常见问题</a>
+    <a href="https://help.camzy.tech/" target="_blank" rel="noopener">文档</a>
     <a href="#about">关于</a>
   </div>
   <div class="tools">
     <button class="theme-btn" id="themeBtn" aria-label="切换外观" title="切换浅色 / 深色">◐</button>
+    <a class="nav-doc" href="https://help.camzy.tech/" target="_blank" rel="noopener">文档</a>
     <a class="nav-cta" href="#download">下载</a>
   </div>
 </div></nav>
@@ -424,6 +431,10 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
       <strong>Windows ARM64 便携版</strong>
       <span>解压即用，不写注册表 · 约 91 MB</span>
     </a>
+    <a class="reveal" href="https://help.camzy.tech/" target="_blank" rel="noopener">
+      <strong>安装与使用文档 <em>新手先看</em></strong>
+      <span>装不上、报错、Java 版本、联机问题 · help.camzy.tech</span>
+    </a>
     <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases">
       <strong>全部版本与校验文件</strong>
       <span>历史版本、<code>.sig</code> 签名与更新清单</span>
@@ -525,6 +536,7 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     <a href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">GitHub</a>
     <a href="#download">下载</a>
     <a href="#faq">常见问题</a>
+    <a href="https://help.camzy.tech/" target="_blank" rel="noopener">使用文档</a>
     <a href="#top">回到顶部</a>
   </span>
 </div></footer>
