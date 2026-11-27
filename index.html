@@ -7,72 +7,45 @@
 <meta name="description" content="竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器：多实例管理、模组与整合包一站式安装、账号与皮肤、完整中文界面、浅色默认粉色主题。">
 <meta name="theme-color" content="#fff5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1418" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="竹络 ChronLink">
-<meta property="og:description" content="开源、免费、无广告的 Minecraft 启动器。Windows 10/11 · x64 与 ARM64。">
-<meta property="og:image" content="https://launcher.camzy.tech/shots/home.webp">
 <link rel="icon" href="shots/mark.webp">
+<link rel="apple-touch-icon" href="shots/mark.webp">
 <style>
 :root{
-  --bg:#fff5f7;
-  --bg-soft:#fff0f4;
-  --card:#ffffff;
-  --card-2:#fffbfc;
-  --line:rgba(206,150,171,.32);
-  --line-soft:rgba(206,150,171,.18);
-  --ink:#3a2a32;
-  --ink-2:#5b4750;
-  --muted:#8c757e;
-  --brand:#e888ad;
-  --brand-deep:#d46f96;
-  --brand-soft:#f7d7e3;
-  --bamboo:#3e7a46;
-  --glow:rgba(232,136,173,.34);
-  --shadow:0 20px 50px -30px rgba(190,96,130,.55);
-  --shadow-sm:0 8px 24px -18px rgba(190,96,130,.6);
-  --pad:clamp(18px,4.4vw,26px);
-  --radius:16px;
-  --nav-bg:rgba(255,245,247,.82);
+  --brand:#e0608f;--brand-deep:#c9457a;--brand-soft:rgba(224,96,143,.10);--glow:rgba(224,96,143,.30);
+  --bg:#fff7f9;--card:#ffffff;--ink:#241a20;--ink-2:#5c4b53;--muted:#8a7a82;
+  --line:rgba(36,26,32,.10);--line-soft:rgba(36,26,32,.06);
+  --nav-bg:rgba(255,247,249,.72);--hero-fade:rgba(255,247,249,.94);
+  --shadow:0 18px 44px -28px rgba(90,40,60,.42);
+  --radius:18px;
 }
 [data-theme="dark"]{
-  --bg:#1a1418;
-  --bg-soft:#221a1f;
-  --card:#241c21;
-  --card-2:#2a2127;
-  --line:rgba(255,255,255,.12);
-  --line-soft:rgba(255,255,255,.07);
-  --ink:#f4ebef;
-  --ink-2:#d9cbd2;
-  --muted:#a28e97;
-  --brand:#f2aac4;
-  --brand-deep:#e888ad;
-  --brand-soft:#3b2831;
-  --bamboo:#63a96d;
-  --glow:rgba(242,170,196,.22);
-  --shadow:0 20px 50px -30px rgba(0,0,0,.75);
-  --shadow-sm:0 8px 24px -18px rgba(0,0,0,.8);
-  --nav-bg:rgba(26,20,24,.82);
+  --brand:#f079a6;--brand-deep:#ff92ba;--brand-soft:rgba(240,121,166,.14);--glow:rgba(240,121,166,.26);
+  --bg:#171215;--card:#1f191d;--ink:#f4edf0;--ink-2:#cbbcc3;--muted:#9d8d95;
+  --line:rgba(255,255,255,.12);--line-soft:rgba(255,255,255,.07);
+  --nav-bg:rgba(23,18,21,.72);--hero-fade:rgba(23,18,21,.94);
+  --shadow:0 18px 44px -28px rgba(0,0,0,.7);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  font-family:"HarmonyOS Sans SC","HarmonyOS Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-  background:var(--bg);color:var(--ink);line-height:1.72;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;transition:background .3s,color .3s;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.7;
 }
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 var(--pad)}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--brand-soft);padding:1px 6px;border-radius:6px;font-size:.92em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
 
-/* ---------- nav ---------- */
 nav{
   position:sticky;top:0;z-index:50;background:var(--nav-bg);
-  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
   border-bottom:1px solid var(--line-soft);
 }
-nav .wrap{display:flex;align-items:center;gap:10px;height:60px}
+nav .wrap{display:flex;align-items:center;gap:10px;height:62px}
 nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.01em;flex:none}
-nav .brand img{width:27px;height:27px}
-nav .links{display:none;align-items:center;gap:2px;margin-left:18px}
+nav .brand img{width:28px;height:28px;border-radius:8px}
+nav .links{display:none;align-items:center;gap:2px;margin-left:16px}
 nav .links a{padding:7px 11px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:.18s}
 nav .links a:hover{color:var(--ink);background:var(--brand-soft)}
 nav .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -81,220 +54,179 @@ nav .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
   color:var(--ink-2);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.2s;
 }
 .theme-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
-.nav-cta{
-  padding:8px 15px;border-radius:10px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;
-  box-shadow:0 8px 20px -12px var(--glow);white-space:nowrap;transition:.2s;
+.pill-btn{
+  padding:8px 14px;border-radius:11px;font-size:13px;font-weight:600;white-space:nowrap;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);transition:.2s;
 }
+.pill-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.nav-cta{padding:8px 15px;border-radius:11px;background:var(--brand);color:#fff;font-weight:600;
+  box-shadow:0 10px 24px -16px var(--glow);transition:.2s}
 .nav-cta:hover{background:var(--brand-deep)}
-.nav-doc{
-  padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);
-  color:var(--ink-2);font-size:13px;font-weight:600;white-space:nowrap;transition:.2s;
-}
-.nav-doc:hover{border-color:var(--brand);color:var(--brand-deep)}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:clamp(46px,9vw,92px) 0 clamp(18px,3vw,34px);text-align:center;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;left:50%;top:-140px;width:min(760px,150vw);aspect-ratio:1;
-  transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(circle,var(--glow) 0%,transparent 66%);pointer-events:none;
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url("shots/hero.webp") center/cover no-repeat}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg,var(--hero-fade) 0%,var(--hero-fade) 34%,rgba(255,247,249,.5) 62%,transparent 92%);
 }
-.hero .mark{width:clamp(74px,17vw,104px);height:auto;position:relative;filter:drop-shadow(0 14px 30px var(--glow))}
-.hero .eyebrow{
-  display:inline-flex;align-items:center;gap:7px;margin:18px 0 0;padding:5px 13px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:500;
+[data-theme="dark"] .hero::after{
+  background:linear-gradient(105deg,var(--hero-fade) 0%,rgba(23,18,21,.86) 38%,rgba(23,18,21,.42) 64%,transparent 92%);
 }
-.hero .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--bamboo);display:block}
-.hero h1{
-  margin:16px 0 12px;font-size:clamp(26px,7.4vw,50px);line-height:1.24;letter-spacing:-.015em;font-weight:800;
-  background:linear-gradient(118deg,var(--brand-deep) 0%,var(--brand) 46%,var(--bamboo) 108%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:72px 0}
+.hero-copy{max-width:620px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--brand-deep);background:var(--card);border:1px solid var(--line);letter-spacing:.03em;
 }
-.hero p.sub{
-  max-width:680px;margin:0 auto;color:var(--muted);font-size:clamp(14px,3.5vw,16.5px);
-}
-.hero .cta{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:26px}
-.hero .cta .btn{flex:1 1 190px;max-width:250px}
-.chips{
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
-  margin:30px auto 0;max-width:900px;
-}
-.chips span{
-  padding:6px 13px;border-radius:999px;border:1px solid var(--line-soft);background:var(--card);
-  color:var(--ink-2);font-size:12.5px;box-shadow:var(--shadow-sm);
-}
-.hero figure.shot{margin:34px auto 0;max-width:1000px}
-
-/* ---------- buttons ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;transition:.2s;min-height:46px;
-}
-.btn.primary{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;box-shadow:0 14px 30px -16px var(--glow)}
-.btn.primary:hover{filter:brightness(.96);transform:translateY(-1px)}
-.btn.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.hero h1{margin:20px 0 14px;font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.02em}
+.hero h1 span{color:var(--brand)}
+.hero .lede{margin:0;font-size:clamp(14.5px,1.6vw,17px);color:var(--ink-2);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;
+  font-size:14px;font-weight:600;transition:.2s;border:1px solid transparent}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 14px 30px -18px var(--glow)}
+.btn.primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--brand);color:var(--brand-deep)}
+.platforms{margin-top:24px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.platforms b{color:var(--ink-2);font-weight:600}
 
-/* ---------- sections ---------- */
-section{padding:clamp(46px,8vw,82px) 0}
-.sec-head{text-align:center;max-width:760px;margin:0 auto 30px}
-.sec-tag{
-  display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;
-  background:var(--brand-soft);color:var(--brand-deep);font-size:12px;font-weight:600;letter-spacing:.04em;
-}
-h2{font-size:clamp(21px,4.8vw,28px);letter-spacing:-.01em;margin-bottom:8px}
-.sec-head p{color:var(--muted);font-size:clamp(13.5px,3.2vw,15px)}
-
-.card{
-  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
-  padding:20px;box-shadow:var(--shadow-sm);transition:.25s;
-}
-.card:hover{border-color:var(--line);box-shadow:var(--shadow);transform:translateY(-2px)}
-.card h3{font-size:15.5px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
-.card h3 i{width:7px;height:7px;border-radius:50%;background:var(--bamboo);flex:none}
-.card p{color:var(--muted);font-size:13.5px;line-height:1.68}
-.grid{display:grid;grid-template-columns:1fr;gap:14px}
-.grid-3{display:grid;grid-template-columns:1fr;gap:14px}
-
-/* ---------- team / about cards ---------- */
-.people{display:grid;grid-template-columns:1fr;gap:14px}
-.person{
-  display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);
-  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);
-}
-.person .avatar{
-  width:56px;height:56px;border-radius:14px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(140deg,var(--brand-soft),var(--card-2));border:1px solid var(--line-soft);overflow:hidden;
-}
-.person .avatar img{width:100%;height:100%;object-fit:cover}
-.person b{display:block;font-size:14.5px}
-.person small{display:block;color:var(--brand-deep);font-size:12px;margin-bottom:4px}
-.person p{color:var(--muted);font-size:13px;line-height:1.65}
-
-/* ---------- feature rows ---------- */
-.feature-row{
-  display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
-  padding:clamp(22px,4vw,34px) 0;border-top:1px solid var(--line-soft);
-}
-.feature-row:first-of-type{border-top:0;padding-top:0}
-.feature-row .txt h3{font-size:clamp(17px,4.2vw,21px);margin-bottom:6px}
-.feature-row .txt .kicker{color:var(--brand-deep);font-size:12.5px;font-weight:600;letter-spacing:.05em;display:block;margin-bottom:8px}
-.feature-row .txt p{color:var(--muted);font-size:clamp(13.5px,3.2vw,15px);margin-bottom:14px}
-.feature-row ul{list-style:none;display:grid;gap:9px}
-.feature-row li{display:flex;gap:9px;font-size:13.5px;color:var(--ink-2);align-items:flex-start}
-.feature-row li span.tick{
-  flex:none;width:18px;height:18px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);
-  font-size:11px;display:grid;place-items:center;margin-top:3px;font-weight:700;
-}
-.feature-row figure.shot{margin:0}
-
-figure.shot{
-  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft);
-  background:var(--card);box-shadow:var(--shadow);position:relative;cursor:zoom-in;
-}
-figure.shot img{display:block;width:100%;height:auto}
-figure.shot figcaption{
-  padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line-soft);
-  background:var(--card-2);
+.pills{display:none}
+@media (min-width:1024px){
+  .pills{display:block;position:absolute;right:max(3vw,24px);top:50%;transform:translateY(-50%);width:420px;height:440px;pointer-events:none}
+  .pills span{
+    position:absolute;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);
+    background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 16px 34px -22px rgba(90,40,60,.55);
+    pointer-events:auto;transition:.3s;
+  }
+  [data-theme="dark"] .pills span{background:rgba(38,30,35,.66);border-color:rgba(255,255,255,.12);color:var(--ink)}
+  .pills span:hover{transform:translateY(-3px);border-color:var(--brand)}
+  .pills em{font-style:normal;color:var(--brand);font-size:14px}
+  .p1{left:0;top:2%}
+  .p2{left:34%;top:16%}
+  .p3{left:6%;top:27%}
+  .p4{left:40%;top:40%}
+  .p5{left:0;top:52%}
+  .p6{left:46%;top:66%}
+  .p7{left:10%;top:80%}
+  .p8{left:44%;top:92%}
 }
 
-/* ---------- gallery ---------- */
-.gallery{display:grid;grid-template-columns:1fr;gap:16px}
+section{padding:clamp(48px,7vw,86px) 0}
+.sec-head{max-width:720px;margin:0 auto clamp(26px,4vw,44px);text-align:center}
+.sec-tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--brand-deep);background:var(--brand-soft)}
+.sec-head h2{margin:14px 0 10px;font-size:clamp(24px,3.4vw,34px);line-height:1.25;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--muted);font-size:14.5px}
 
-/* ---------- download ---------- */
-.dl{display:grid;grid-template-columns:1fr;gap:12px}
-.dl a{
-  display:block;border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;
-  background:var(--card);transition:.2s;box-shadow:var(--shadow-sm);
-}
+.grid-3{display:grid;gap:16px}
+.card{padding:24px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line-soft);
+  box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card h3{margin:0 0 8px;font-size:16.5px;display:flex;align-items:center;gap:9px}
+.card h3 i{width:26px;height:26px;border-radius:9px;background:var(--brand-soft);flex:none;
+  box-shadow:inset 0 0 0 1px rgba(224,96,143,.24)}
+.card p{margin:0;font-size:13.8px;color:var(--ink-2)}
+
+.feature-row{display:grid;gap:clamp(20px,4vw,44px);align-items:center}
+.feature-row+.feature-row{margin-top:clamp(40px,6vw,78px)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--brand-deep);text-transform:uppercase}
+.feature-row h3{margin:10px 0;font-size:clamp(20px,2.6vw,26px);line-height:1.3}
+.feature-row p{margin:0 0 14px;color:var(--ink-2);font-size:14.3px}
+.feature-row ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feature-row li{display:flex;gap:9px;font-size:13.8px;color:var(--ink-2)}
+.tick{color:var(--brand);font-weight:700}
+.shot{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft);box-shadow:var(--shadow);background:var(--card)}
+.shot figcaption,.gallery figcaption{padding:11px 15px;font-size:12.3px;color:var(--muted);border-top:1px solid var(--line-soft)}
+
+.gallery{display:grid;gap:16px}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-soft);background:var(--card);box-shadow:var(--shadow)}
+.zoomable{cursor:zoom-in;transition:.25s}
+.zoomable:hover{transform:translateY(-2px);border-color:var(--brand)}
+
+.dl{display:grid;gap:14px}
+.dl a{display:block;padding:20px 22px;border-radius:var(--radius);background:var(--card);
+  border:1px solid var(--line-soft);box-shadow:var(--shadow);transition:.22s}
 .dl a:hover{border-color:var(--brand);transform:translateY(-2px)}
-.dl strong{display:flex;align-items:center;gap:8px;font-size:14.5px}
-.dl strong em{
-  font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-deep);font-weight:600;
-}
-.dl span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
-.note{
-  margin-top:18px;font-size:12.5px;color:var(--muted);border-left:3px solid var(--brand);padding-left:12px;line-height:1.7;
-}
+.dl strong{display:flex;align-items:center;gap:9px;font-size:15px}
+.dl strong em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-deep)}
+.dl span{display:block;margin-top:5px;font-size:12.8px;color:var(--muted)}
+.note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.8}
 
-/* ---------- faq ---------- */
-.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
-.faq details{
-  border:1px solid var(--line-soft);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow-sm);
-}
-.faq details[open]{border-color:var(--line)}
-.faq summary{
-  cursor:pointer;list-style:none;padding:16px 18px;font-size:14.5px;font-weight:600;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
+.faq{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;
+  padding:16px 20px;box-shadow:var(--shadow);transition:.2s}
+.faq details[open]{border-color:var(--brand)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:600;font-size:14.5px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary .plus{
-  flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);
-  font-size:13px;display:grid;place-items:center;transition:transform .25s;font-weight:700;
-}
-.faq details[open] summary .plus{transform:rotate(45deg)}
-.faq .ans{padding:0 18px 18px;color:var(--muted);font-size:13.5px;line-height:1.75}
-.faq .ans a{color:var(--brand-deep);border-bottom:1px dashed var(--line)}
+.plus{margin-left:auto;color:var(--brand);font-weight:400;transition:.2s}
+.faq details[open] .plus{transform:rotate(45deg)}
+.ans{margin-top:10px;font-size:13.8px;color:var(--ink-2)}
 
-/* ---------- community ---------- */
-.community{display:grid;grid-template-columns:1fr;gap:12px}
-.community a{
-  display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line-soft);
-  border-radius:14px;background:var(--card);box-shadow:var(--shadow-sm);transition:.2s;
-}
+.people{display:grid;gap:16px}
+.person{display:flex;gap:16px;padding:24px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow)}
+.avatar{width:52px;height:52px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.person b{display:block;font-size:16px;margin:2px 0 6px}
+.person p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.community{display:grid;gap:12px;margin-top:22px}
+.community a{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow);transition:.2s}
 .community a:hover{border-color:var(--brand);transform:translateY(-2px)}
-.community .ico{
-  width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
-  background:var(--brand-soft);color:var(--brand-deep);font-size:19px;
-}
-.community b{display:block;font-size:14px}
-.community span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.community .arrow{margin-left:auto;color:var(--muted);font-size:16px}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand-deep);flex:none}
+.community b{display:block;font-size:14.5px}
+.community span span{font-size:12.5px;color:var(--muted)}
+.arrow{margin-left:auto;color:var(--muted)}
+.star{margin-top:30px;text-align:center;padding:34px 24px;border-radius:var(--radius);
+  background:linear-gradient(160deg,var(--brand-soft),transparent 70%);border:1px solid var(--line-soft)}
+.star h3{margin:0 0 8px;font-size:19px}
+.star p{margin:0 auto 18px;max-width:560px;font-size:13.8px;color:var(--ink-2)}
 
-/* ---------- star banner ---------- */
-.star{
-  margin-top:26px;border-radius:18px;padding:clamp(24px,5vw,38px);text-align:center;
-  border:1px solid var(--line);background:linear-gradient(150deg,var(--brand-soft),var(--card) 62%);
-  box-shadow:var(--shadow);
-}
-.star h3{font-size:clamp(16px,4vw,19px);margin-bottom:8px}
-.star p{color:var(--muted);font-size:13.5px;max-width:640px;margin:0 auto 18px}
-
-/* ---------- footer ---------- */
 footer{border-top:1px solid var(--line-soft);padding:26px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
 footer .right{display:flex;flex-wrap:wrap;gap:16px}
 footer .right a:hover{color:var(--brand-deep)}
-footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
 
-/* ---------- viewer ---------- */
-#viewer{position:fixed;inset:0;z-index:80;background:rgba(30,20,25,.94);display:none;align-items:center;justify-content:center;padding:12px}
-#viewer.on{display:flex}
-#viewer img{max-width:100%;max-height:100%;border-radius:10px;touch-action:pinch-zoom}
-#viewer .hint{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#f7d7e3;font-size:12px;opacity:.8}
-#viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#viewer{position:fixed;inset:0;z-index:90;background:rgba(20,12,16,.86);display:none;place-items:center;padding:24px}
+#viewer.on{display:grid}
+#viewer img{max-width:94vw;max-height:88vh;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#viewer button{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+#viewer .hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:12px}
 
-/* reveal */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 @media (min-width:640px){
-  .grid,.grid-3{grid-template-columns:repeat(2,1fr)}
+  .dl{grid-template-columns:repeat(2,1fr)}
+  .people,.community{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:repeat(2,1fr)}
-  .dl,.community{grid-template-columns:repeat(2,1fr)}
-  .people{grid-template-columns:repeat(2,1fr)}
-  .feature-row{grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,40px)}
-  .feature-row.flip .txt{order:2}
   footer .wrap{flex-direction:row;align-items:center}
   footer .right{margin-left:auto}
 }
-@media (min-width:900px){
+@media (max-width:1023px){
+  .hero{min-height:auto;padding:8px 0 0}
+  .hero::after{background:linear-gradient(180deg,var(--hero-fade) 0%,var(--hero-fade) 44%,rgba(255,247,249,.62) 72%,rgba(255,247,249,.15) 100%)}
+  .hero .wrap{padding:52px 0 64px}
+  .hero .lede{max-width:none}
+  .cta .btn{flex:1 1 40%;justify-content:center}
+}
+@media (min-width:1024px){
   nav .links{display:flex}
-  nav .tools{margin-left:14px}
-  .grid,.grid-3,.dl{grid-template-columns:repeat(3,1fr);gap:18px}
-  .gallery{grid-template-columns:repeat(2,1fr);gap:18px}
-  .hero .cta .btn{flex:none}
+  .grid-3{grid-template-columns:repeat(3,1fr);gap:18px}
+  .dl{grid-template-columns:repeat(3,1fr);gap:16px}
+  .feature-row{grid-template-columns:1fr 1fr}
+  .feature-row.flip .txt{order:2}
+  .hero .wrap{padding:96px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -306,33 +238,43 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     <a href="#features">功能</a>
     <a href="#shots">界面</a>
     <a href="#download">下载</a>
-    <a href="#faq">常见问题</a>
     <a href="https://help.camzy.tech/" target="_blank" rel="noopener">文档</a>
+    <a href="#faq">常见问题</a>
     <a href="#about">关于</a>
   </div>
   <div class="tools">
     <button class="theme-btn" id="themeBtn" aria-label="切换外观" title="切换浅色 / 深色">◐</button>
-    <a class="nav-doc" href="https://help.camzy.tech/" target="_blank" rel="noopener">文档</a>
+    <a class="pill-btn" href="https://user.camzy.tech/" target="_blank" rel="noopener">用户中心</a>
     <a class="nav-cta" href="#download">下载</a>
   </div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <img class="mark" src="shots/mark.webp" alt="竹络 ChronLink">
-  <div class="eyebrow"><i></i>Beta · 1.11.2-beta.4 · Windows x64 / ARM64</div>
-  <h1>你的 Minecraft，<br>交给自己来管</h1>
-  <p class="sub">竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器。多实例、模组与整合包一站式安装、账号与皮肤、完整中文界面——所有数据都在你自己机器上。</p>
-  <div class="cta">
-    <a class="btn primary" href="#download">下载 Windows 版</a>
-    <a class="btn ghost" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">在 GitHub 看源码</a>
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i>BETA · 1.11.2-beta.4 · Windows x64 / ARM64</span>
+      <h1>竹络 <span>ChronLink</span></h1>
+      <p class="lede">开源、免费、无广告的 Minecraft 启动器。多实例各跑各的，模组和整合包一站式装好，账号、皮肤、联机数据全留在你自己电脑里。</p>
+      <div class="cta">
+        <a class="btn primary" href="#download">立即下载</a>
+        <a class="btn ghost" href="https://help.camzy.tech/" target="_blank" rel="noopener">阅读文档</a>
+        <a class="btn ghost" href="https://user.camzy.tech/" target="_blank" rel="noopener">用户中心</a>
+      </div>
+      <div class="platforms">支持平台 <b>Windows 10 / 11</b> · <b>x64</b> / <b>ARM64</b></div>
+    </div>
   </div>
-  <div class="chips">
-    <span>多实例并存</span><span>模组与整合包</span><span>账号与皮肤</span><span>自动更新</span>
-    <span>纯本地数据</span><span>100% 开源</span><span>完整中文界面</span><span>浅粉主题</span>
-    <span>x64 · ARM64</span><span>Java 自动下载</span><span>无广告无捆绑</span><span>GPL-3.0</span>
+  <div class="pills">
+    <span class="p1"><em>▣</em>多实例并存</span>
+    <span class="p2"><em>⚡</em>极速镜像下载</span>
+    <span class="p3"><em>◈</em>模组一站式</span>
+    <span class="p4"><em>◎</em>账号与皮肤</span>
+    <span class="p5"><em>↻</em>自动更新</span>
+    <span class="p6"><em>☁</em>联机支持</span>
+    <span class="p7"><em>{ }</em>100% 开源</span>
+    <span class="p8"><em>⌘</em>纯本地数据</span>
   </div>
-  <figure class="shot zoomable"><img src="shots/home.webp" alt="竹络主页"><figcaption>主页：继续游玩、游玩日历、固定实例与服务器，一屏看全</figcaption></figure>
-</div></header>
+</header>
 
 <section id="features"><div class="wrap">
   <div class="sec-head reveal">
@@ -401,10 +343,10 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     <p>当前版本的真实截图（1600×1000 窗口、默认浅色主题），不是效果图。手机上点一下可放大看细节。</p>
   </div>
   <div class="gallery">
+    <figure class="zoomable reveal"><img src="shots/home.webp" alt="首页" loading="lazy"><figcaption>首页：最近实例、开始游戏、公告一屏搞定</figcaption></figure>
     <figure class="zoomable reveal"><img src="shots/skins.webp" alt="皮肤管理" loading="lazy"><figcaption>皮肤管理：本地上传、预览、换装</figcaption></figure>
     <figure class="zoomable reveal"><img src="shots/multiplayer.webp" alt="多人游戏" loading="lazy"><figcaption>多人游戏：服务器列表与在线人数</figcaption></figure>
     <figure class="zoomable reveal"><img src="shots/lab.webp" alt="实验室" loading="lazy"><figcaption>实验室：种子地图、指令生成这些小工具</figcaption></figure>
-    <figure class="zoomable reveal"><img src="shots/settings.webp" alt="设置" loading="lazy"><figcaption>设置：内容与下载，源、并发、镜像一目了然</figcaption></figure>
   </div>
 </div></section>
 
@@ -443,8 +385,12 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
       <strong>源码 / 自行构建</strong>
       <span>GPL-3.0，欢迎自己编一个</span>
     </a>
+    <a class="reveal" href="https://user.camzy.tech/" target="_blank" rel="noopener">
+      <strong>用户中心 <em>账号与设置</em></strong>
+      <span>user.camzy.tech · 账户、皮肤与云端配置</span>
+    </a>
   </div>
-  <p class="note">安装包未做代码签名，首次运行 Windows SmartScreen 可能提示「未知发布者」，属正常现象。<br>macOS 版暂不提供；Linux 版只用于开发自测，不对外发布。</p>
+  <p class="note">安装包未做代码签名，首次运行 Windows SmartScreen 可能提示「未知发布者」，属正常现象。<br>目前只发布 Windows 版本（x64 / arm64），macOS 与 Linux 不在支持范围。</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -458,7 +404,7 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
       <div class="ans">完全免费，无广告、无捆绑、无客户端内推广位。项目在 GPL-3.0 下开源，源码全在 GitHub 上。</div>
     </details>
     <details class="reveal"><summary>支持哪些系统？<span class="plus">+</span></summary>
-      <div class="ans">目前公开发布 Windows 10 / 11 的 x64 与 ARM64 两个架构，安装包和便携版都有。macOS 版本暂不提供，Linux 版本只用于开发自测。</div>
+      <div class="ans">目前公开发布 Windows 10 / 11 的 x64 与 ARM64 两个架构，安装包和便携版都有。macOS 与 Linux 版本不对外提供。</div>
     </details>
     <details class="reveal"><summary>需要自己装 Java 吗？<span class="plus">+</span></summary>
       <div class="ans">不用。启动器会自动检测本机 Java，缺哪个版本就按对应游戏版本需要下载，不需要手动配 <code>JAVA_HOME</code>。</div>
@@ -470,7 +416,7 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
       <div class="ans">启动器启动时会向自有更新节点查询版本，有新版会在界面提示；你也可以在设置里手动检查，或直接从 GitHub Releases 下最新安装包覆盖安装。</div>
     </details>
     <details class="reveal"><summary>遇到问题去哪里反馈？<span class="plus">+</span></summary>
-      <div class="ans">GitHub Issues。一个人维护，回复可能慢一点，但都会看。提交前建议先搜一下有没有同类问题。</div>
+      <div class="ans">先翻<a href="https://help.camzy.tech/" target="_blank" rel="noopener" style="color:var(--brand-deep)">帮助文档</a>；文档里没有的，到 GitHub Issues 提，附上日志最有用。</div>
     </details>
   </div>
 </div></section>
@@ -500,7 +446,7 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     </div>
   </div>
 
-  <div class="community" style="margin-top:24px">
+  <div class="community">
     <a class="reveal" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">
       <span class="ico">⌥</span>
       <span><b>GitHub 仓库</b><span>源码、提交记录与构建配置</span></span>
@@ -511,14 +457,14 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
       <span><b>问题反馈</b><span>Bug、建议与功能请求都走这里</span></span>
       <span class="arrow">→</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases" target="_blank" rel="noopener">
-      <span class="ico">↓</span>
-      <span><b>版本发布</b><span>安装包、签名文件与更新说明</span></span>
+    <a class="reveal" href="https://help.camzy.tech/" target="_blank" rel="noopener">
+      <span class="ico">?</span>
+      <span><b>帮助文档</b><span>安装、报错、Java、联机与常见问题</span></span>
       <span class="arrow">→</span>
     </a>
-    <a class="reveal" href="https://chronlink-update.camzy.uno/health" target="_blank" rel="noopener">
-      <span class="ico">◎</span>
-      <span><b>更新节点状态</b><span>启动器自更新服务的实时健康检查</span></span>
+    <a class="reveal" href="https://user.camzy.tech/" target="_blank" rel="noopener">
+      <span class="ico">☺</span>
+      <span><b>用户中心</b><span>账户、皮肤与云端配置</span></span>
       <span class="arrow">→</span>
     </a>
   </div>
@@ -535,8 +481,9 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
   <span class="right">
     <a href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">GitHub</a>
     <a href="#download">下载</a>
-    <a href="#faq">常见问题</a>
     <a href="https://help.camzy.tech/" target="_blank" rel="noopener">使用文档</a>
+    <a href="https://user.camzy.tech/" target="_blank" rel="noopener">用户中心</a>
+    <a href="#faq">常见问题</a>
     <a href="#top">回到顶部</a>
   </span>
 </div></footer>
@@ -544,12 +491,11 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
 <div id="viewer" role="dialog" aria-label="查看大图">
   <button aria-label="关闭">×</button>
   <img alt="">
-  <div class="hint">点任意处或按 Esc 关闭 · 双指可缩放</div>
+  <div class="hint">点任意处或按 Esc 关闭</div>
 </div>
 
 <script>
 (function(){
-  /* appearance */
   var root=document.documentElement, btn=document.getElementById('themeBtn');
   var saved=localStorage.getItem('chronlink-theme');
   if(saved){root.dataset.theme=saved}
@@ -562,7 +508,6 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     paint();
   });
 
-  /* image viewer */
   var viewer=document.getElementById('viewer'), vimg=viewer.querySelector('img');
   function open(src,alt){vimg.src=src;vimg.alt=alt||'';viewer.classList.add('on');document.body.style.overflow='hidden'}
   function close(){viewer.classList.remove('on');document.body.style.overflow='';vimg.src=''}
@@ -572,11 +517,10 @@ footer .fine{margin-top:6px;opacity:.85;line-height:1.7}
     });
   });
   viewer.addEventListener('click',function(e){
-    if(e.target===viewer||e.target.tagName==='BUTTON'||(e.target.tagName==='IMG'&&e.detail>0)) close();
+    if(e.target===viewer||e.target.tagName==='BUTTON') close();
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 
-  /* reveal */
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
