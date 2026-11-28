@@ -7,8 +7,23 @@
 <meta name="description" content="竹络（ChronLink）是开源、免费、无广告的 Minecraft 启动器：多实例管理、模组与整合包一站式安装、账号与皮肤、完整中文界面、浅色默认粉色主题。">
 <meta name="theme-color" content="#fff5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1418" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="shots/mark.webp">
-<link rel="apple-touch-icon" href="shots/mark.webp">
+<link rel="canonical" href="https://launcher.camzy.tech/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="shots/mark-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="shots/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="竹络 ChronLink">
+<meta property="og:title" content="竹络 ChronLink — 开源免费的 Minecraft 启动器">
+<meta property="og:description" content="多实例并存、模组与整合包一站式安装、账号与皮肤。Windows 10 / 11，x64 与 ARM64。">
+<meta property="og:url" content="https://launcher.camzy.tech/">
+<meta property="og:image" content="https://launcher.camzy.tech/shots/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="竹络 ChronLink — 开源免费的 Minecraft 启动器">
+<meta name="twitter:description" content="多实例并存、模组与整合包一站式安装、账号与皮肤。Windows 10 / 11，x64 与 ARM64。">
+<meta name="twitter:image" content="https://launcher.camzy.tech/shots/og-cover.jpg">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --brand:#e0608f;--brand-deep:#c9457a;--brand-soft:rgba(224,96,143,.10);--glow:rgba(224,96,143,.30);
@@ -205,7 +220,7 @@ footer .right a:hover{color:var(--brand-deep)}
 #viewer button{position:absolute;top:16px;right:18px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
 #viewer .hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:12px}
 
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .reveal.in{opacity:1;transform:none}
 
 @media (min-width:640px){
@@ -266,7 +281,7 @@ footer .right a:hover{color:var(--brand-deep)}
   <div class="hero-bg"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow"><i></i>BETA · 1.11.2-beta.4 · Windows x64 / ARM64</span>
+      <span class="eyebrow"><i></i>BETA · 1.11.2-beta.6 · Windows x64 / ARM64</span>
       <h1>竹络 <span>ChronLink</span></h1>
       <p class="lede">开源、免费、无广告的 Minecraft 启动器。多实例各跑各的，模组和整合包一站式装好，账号、皮肤、联机数据全留在你自己电脑里。</p>
       <div class="cta">
@@ -367,22 +382,26 @@ footer .right a:hover{color:var(--brand-deep)}
   <div class="sec-head reveal">
     <span class="sec-tag">DOWNLOAD</span>
     <h2>下载</h2>
-    <p>当前公开版本 <b>1.11.2-beta.4</b>。安装包与校验签名一起发布，下载后可在 GitHub Releases 对照 SHA-256。</p>
+    <p>当前公开版本 <b>1.11.2-beta.6</b>。安装包与签名文件一起发布，下载后可在 GitHub Releases 对照 <code>.sig</code> 签名与 <code>latest.json</code> 更新清单。</p>
   </div>
   <div class="dl">
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_x64_modern-setup.exe">
+    <a class="reveal" href="https://catkinr.lanzoul.com/iVod14hi95va" target="_blank" rel="noopener">
+      <strong>国内下载 <em>蓝奏云 · 推荐</em></strong>
+      <span>Windows x64 安装包 · 免登录 · 分享页失效时请用下方直链</span>
+    </a>
+    <a class="reveal" href="https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_modern-setup.exe">
       <strong>Windows x64 安装包 <em>推荐</em></strong>
       <span>适用于绝大多数 Windows 10 / 11 电脑 · 约 75 MB</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_arm64_modern-setup.exe">
+    <a class="reveal" href="https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_modern-setup.exe">
       <strong>Windows ARM64 安装包</strong>
       <span>骁龙 X 系列等 ARM 设备 · 约 70 MB</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_x64_portable.zip">
+    <a class="reveal" href="https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_portable.zip">
       <strong>Windows x64 便携版 <em>免安装</em></strong>
       <span>解压即用，不写注册表 · 约 95 MB</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases/download/v1.11.2-beta.4/ChronLink_1.11.2-beta.4_arm64_portable.zip">
+    <a class="reveal" href="https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_portable.zip">
       <strong>Windows ARM64 便携版</strong>
       <span>解压即用，不写注册表 · 约 91 MB</span>
     </a>
@@ -390,11 +409,11 @@ footer .right a:hover{color:var(--brand-deep)}
       <strong>安装与使用文档 <em>新手先看</em></strong>
       <span>装不上、报错、Java 版本、联机问题 · help.camzy.tech</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/releases">
+    <a class="reveal" href="https://github.com/MaoKeDei/ChronLink/releases">
       <strong>全部版本与校验文件</strong>
       <span>历史版本、<code>.sig</code> 签名与更新清单</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink">
+    <a class="reveal" href="https://github.com/MaoKeDei/ChronLink">
       <strong>源码 / 自行构建</strong>
       <span>GPL-3.0，欢迎自己编一个</span>
     </a>
@@ -460,12 +479,12 @@ footer .right a:hover{color:var(--brand-deep)}
   </div>
 
   <div class="community">
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">
+    <a class="reveal" href="https://github.com/MaoKeDei/ChronLink" target="_blank" rel="noopener">
       <span class="ico">⌥</span>
       <span><b>GitHub 仓库</b><span>源码、提交记录与构建配置</span></span>
       <span class="arrow">→</span>
     </a>
-    <a class="reveal" href="https://github.com/maoxinhe/ChronLink/issues" target="_blank" rel="noopener">
+    <a class="reveal" href="https://github.com/MaoKeDei/ChronLink/issues" target="_blank" rel="noopener">
       <span class="ico">✎</span>
       <span><b>问题反馈</b><span>Bug、建议与功能请求都走这里</span></span>
       <span class="arrow">→</span>
@@ -485,14 +504,14 @@ footer .right a:hover{color:var(--brand-deep)}
   <div class="star reveal">
     <h3>支持竹络开源项目</h3>
     <p>开发不易，用爱发电。如果竹络对你的游戏体验有所帮助，请在 GitHub 上点亮一颗星——这是最实在的鼓励。</p>
-    <a class="btn primary" href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">★ Star on GitHub</a>
+    <a class="btn primary" href="https://github.com/MaoKeDei/ChronLink" target="_blank" rel="noopener">★ Star on GitHub</a>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>© 2026 猫星河 (maoxinhe) — 竹络 ChronLink</span>
+  <span>© 2026 喵科大（MaoKeDei）— 竹络 ChronLink</span>
   <span class="right">
-    <a href="https://github.com/maoxinhe/ChronLink" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/MaoKeDei/ChronLink" target="_blank" rel="noopener">GitHub</a>
     <a href="#download">下载</a>
     <a href="https://help.camzy.tech/" target="_blank" rel="noopener">使用文档</a>
     <a href="https://user.camzy.tech/" target="_blank" rel="noopener">用户中心</a>
